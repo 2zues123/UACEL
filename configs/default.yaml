@@ -1,0 +1,54 @@
+# Default UACEL hyperparameters matching the paper protocol.
+seed: 2026
+train_ratio: 0.7
+val_ratio: 0.15
+splits: [0, 1, 2, 3, 4]
+
+# Architecture
+embed_dim: 512
+encoder_hidden_dim: 2048
+latent_dim: 32
+hidden_dim: 32
+num_heads: 4
+
+# Stage 1: Base + Classifier-Anchor (Eqs. 1-4)
+base_epochs: 500
+base_patience: 20
+base_min_delta: 0.0001
+base_lr: 0.001
+weight_decay: 0.001
+batch_size: 1024
+microbatch_size: 128
+lambda_view: 1.0
+lambda_anchor: 0.05
+anchor_tau: 0.1
+anchor_margin: 0.0
+
+# Stage 2: CCRL + GeoComp (Eqs. 5-10)
+ccrl_epochs: 20
+geocomp_epochs: 20
+comp_lr: 0.001
+lambda_cond: 1.0
+beta_kl: 0.001
+kl_warmup_epochs: 3
+
+# Stage 3: Utility-Aware Soft Execution Policy (Eqs. 11-16, Algorithm 1)
+inner_splits: 3
+policy_epochs: 80
+policy_batch_size: 256
+policy_lr: 0.001
+policy_weight_decay: 0.0001
+gamma: 0.3
+budget_rate: 0.2
+utility_epsilon: 1.0e-12
+tie_margin: 0.05
+
+# Module switches (all True = complete UACEL; toggle for Table 4 ablations)
+use_anchor: true
+use_ccrl: true
+use_geocomp: true
+use_utility: true
+
+# Misc
+grad_clip: 5.0
+precision: fp32

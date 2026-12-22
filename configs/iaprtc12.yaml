@@ -1,0 +1,6 @@
+dataset: iaprtc12
+dataset_file: iaprtc12_six_view.mat
+mask_file: iaprtc12_six_view_MaskRatios_0.5_LabelMaskRatio_0.5_TraindataRatio_0.7.mat
+batch_size: 128
+lambda_anchor: 0.05
+gamma: 0.5
